@@ -1,0 +1,45 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "clean_sales",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "rejected_rows": {
+      "queryId": "52ee1016-d54f-4f38-864a-82f89471809f",
+      "queryName": "rejected_rows",
+      "loadEnabled": false
+    },
+    "rejected_rows_DataDestination": {
+      "queryId": "65491d2f-4db2-4d2a-9276-10185a5f211c",
+      "queryName": "rejected_rows_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "silver_clean": {
+      "queryId": "65238c1d-d10c-4e8d-bf71-df326b445d10",
+      "queryName": "silver_clean"
+    },
+    "silvertable": {
+      "queryId": "471c2b9d-43a5-4957-a9df-c092bb7af00e",
+      "queryName": "silvertable",
+      "loadEnabled": false
+    },
+    "silvertable_DataDestination": {
+      "queryId": "f4fafa2b-e975-4b55-9157-a01946ed8858",
+      "queryName": "silvertable_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"f4ae45c3-bfb8-4e9b-85da-1d038e685254\",\"DatasourceId\":\"3dbd5f79-aff7-41ba-861d-e584e3679bee\"}"
+    }
+  ],
+  "allowNativeQueries": false
+}

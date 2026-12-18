@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "load_customer_and_error_correction",
+    "description": "I used this notebook to load the customers csv to a delta table, and to correct the following errors:\n\n- Accidental double-ingestion of a file into bronze layer.\n- Incorrect column types in bronze sales table."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "124bb447-8359-96f7-497e-4d6e033ea65d"
+  }
+}
