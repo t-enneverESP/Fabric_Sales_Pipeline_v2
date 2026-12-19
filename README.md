@@ -18,11 +18,19 @@ None of this needs people to move off the way they already produce their files.
 What I built: 
 - Parameterised pipeline (ingest_sales_pipeline). A Copy activity reads Raw/Sales_2026/@{pipeline().parameters.file_name} and appends it to BronzeSales, then a Dataflow refresh runs. The same pipeline handles the .csv files, you just pass the file name and the pipeline does the rest.
 
+![Pipeline Setup](https://raw.githubusercontent.com/t-enneverESP/Fabric_Sales_Pipeline_v2/main/2-pipeline.png)
+
 - Silver dataflow (cleanflow, Dataflow Gen2). Sets data types, converts the date column to a date data type with UK locale, adds year, month and month_name, and removes duplicate sale_ids. It then splits the result into valid rows (silverSales) and rows with a total_value of 0 or less (silver_rejected_rows).
+
+![Dataflow Diagram](https://raw.githubusercontent.com/t-enneverESP/Fabric_Sales_Pipeline_v2/main/3-dataflow.png)
 
 - Customer dimension (dim_customer). One row per customer with customer_id, name, email, city, country, gender and birth date. I used Spark SQL in a notebook to load the customers file to a Delta table.
 
 - Gold views. gold_sales_monthly (sales and quantity per month) and gold_top_spenders (total spend per customer, joined to dim_customer).
+
+![Gold Monthly Sales](https://raw.githubusercontent.com/t-enneverESP/Fabric_Sales_Pipeline_v2/main/5-gold-sales-monthly.png)
+
+![Gold Top_Spenders](https://raw.githubusercontent.com/t-enneverESP/Fabric_Sales_Pipeline_v2/main/6-gold-top-spenders.png)
 
 - Git integration. The workspace is synced to this repo, so the pipeline, dataflow and notebook are version-controlled under fabric/.
 
@@ -37,15 +45,11 @@ Design decisions:
 
 - Fixed schema on the destinations. If a column changes, the dataflow fails instead of quietly changing the table the Gold views depend on.
 
-- Gold as SQL views, not tables. Views always reflect the current Silver data and need no refresh. I also ensured that the Gold layer left out personal information like email and DOB: reporting shouldn't expose personal fields it doesn't need.
+- Gold as SQL views and not tables. Views always reflect the current Silver data and need no refresh. I also ensured that the Gold layer left out personal information like email and DOB: reporting shouldn't expose personal fields it doesn't need.
 
-After each load I run one query that compares every layer. At the end of the full load:
+After each load I run one query that compares every layer. At the end of the full load I had these results:
 
-| Check | Result |
-|---|---|
-| Bronze rows / distinct IDs | 3,847 / 3,847 |
-| Silver rows + rejected rows | 3,846 + 1 = 3,847 |
-| Total value: Bronze, Silver, both Gold views | 2,912,038.54 in all four |
+![Verifying the Numbers ](https://raw.githubusercontent.com/t-enneverESP/Fabric_Sales_Pipeline_v2/main/4-verify-numbers.png)
 
 Everything is synthetic: 3,847 sales dated across 2026 and 844 customers, with made-up names, @example.com emails and random UK cities. There are monthly files, plus Q1, Q2, Q3 and Q4 files. I split it that way to test the same pipeline with different batch sizes, from a couple of rows up to about 1,000. The CSVs are in data/, and the Gold view SQL is in sql/.
 
@@ -54,7 +58,6 @@ One zero-value sale (S3334) is left in silver_rejected_rows on purpose, to show 
 The pipeline has some limitations: 
 
 - It's a demo, built at a few thousand rows. Fabric is designed for far larger volumes, but I haven't tested that here.
-
 - Loads are run by hand by passing a file name. There is no schedule or file-arrival trigger.
 - Bronze can hold duplicates if a file is reloaded. Silver removes them, but Bronze isn't protected.
 
