@@ -37,7 +37,7 @@ What I built:
 
 Design decisions:
 
-- Sales reference a customer_id, and the customer table holds the details once. Names aren't unique, so grouping by name would merge different people. For this synthetic data I assumed one ID for each distinct name.
+- Sales reference a customer_id, and the customer table holds the details once. Names aren't unique, so grouping by name would merge different people. For this synthetic data I generated one ID for each distinct name.
 
 - Bronze keeps the raw rows, Silver is rebuilt each time. Bronze appends every file as loaded. The Silver dataflow reads all of Bronze, removes duplicate sale_ids, and replaces its tables, so Silver is always a clean rebuild. A file loaded twice by mistake leaves duplicates in Bronze, but not in Silver or Gold.
 
