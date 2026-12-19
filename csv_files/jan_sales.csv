@@ -1,0 +1,3 @@
+sale_id,date,customer_id,quantity,total_value,product_id
+S1001,01/01/2026,C0782,6,600,p01
+S1002,02/01/2026,C0406,2,280,p02
