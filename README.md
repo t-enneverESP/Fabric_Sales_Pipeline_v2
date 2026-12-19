@@ -13,7 +13,7 @@ Many businesses still run sales reporting out of Excel. That's fine at first, bu
 
 None of this needs people to move off the way they already produce their files.
 
-(ARCH DRAWING)
+![Architecture: CSV files to Bronze, Silver, Gold](https://raw.githubusercontent.com/t-enneverESP/Fabric_Sales_Pipeline_v2/main/1-animated_architecture_pipeline.gif)
 
 What I built: 
 - Parameterised pipeline (ingest_sales_pipeline). A Copy activity reads Raw/Sales_2026/@{pipeline().parameters.file_name} and appends it to BronzeSales, then a Dataflow refresh runs. The same pipeline handles the .csv files, you just pass the file name and the pipeline does the rest.
